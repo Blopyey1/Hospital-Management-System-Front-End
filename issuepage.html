@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue Panel - Appointment System</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="stylesheet" href="issuestyle.css">
+</head>
+<body>
+
+<header>
+    <span class="menu-icon">&#9776;</span>
+    <h1>Issue</h1>
+</header>
+
+<div id="sidebar" class="sidebar">
+    <img src="logo.png" alt="Logo" class="sidebar-user-logo">
+    <h1>Appointment System</h1>
+    <ul>
+        <li><a href="homepage.html"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="patientpage.html"><i class="fa-solid fa-hospital-user"></i> Patient</a></li>
+        <li><a href="appointmentpage.html"><i class="fa-solid fa-calendar-days"></i> Appointment</a></li>
+        <li><a href="issuepage.html"><i class="fa-solid fa-bed-pulse"></i> Issue</a></li>
+        <li><a href="#" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+    </ul>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="container">
+    <nav class="breadcrumb">
+        <a href="homepage.html">Home</a> &gt; <span>Issue</span>
+    </nav>
+
+    <!-- ===== Search Section ===== -->
+    <div class="search-section">
+        <input type="text" id="searchInput" placeholder="Search issues">
+        <button type="button" class="add-btn" id="openModal">+</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Issue Name</th>
+                <th>Total Patients</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="issueTableBody"></tbody>
+    </table>
+</div>
+
+<!-- ===== Modal for Add/Edit Issue ===== -->
+<div class="modal-bg" id="issueModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2 id="modalTitle">Add Issue</h2>
+            <span class="close-btn" id="closeModal">&times;</span>
+        </div>
+        <div class="modal-content">
+            <label>Issue Name</label>
+            <input type="text" id="issueName" placeholder="Enter Issue Name">
+            <button id="saveIssue" class="save-btn">Save</button>
+        </div>
+    </div>
+</div>
+
+<script src="issuepage.js"></script>
+</body>
+</html>

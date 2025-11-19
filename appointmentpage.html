@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appointment Panel</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link rel="stylesheet" href="appointmentstyle.css">
+</head>
+<body>
+
+<header>
+    <span class="menu-icon">&#9776;</span>
+    <h1>Appointment Panel</h1>
+</header>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+    <img src="logo.png" alt="Logo" class="sidebar-user-logo">
+    <h1>Appointment System</h1>
+    <ul>
+        <li><a href="homepage.html" class="transition-link"><i class="fa-solid fa-house"></i> Home</a></li>
+        <li><a href="patientpage.html" class="transition-link"><i class="fa-solid fa-hospital-user"></i> Patient</a></li>
+        <li><a href="appointmentpage.html" class="transition-link"><i class="fa-solid fa-calendar-days"></i> Appointment</a></li>
+        <li><a href="issuepage.html" class="transition-link"><i class="fa-solid fa-bed-pulse"></i> Issue</a></li>
+        <li><a href="#" id="logoutBtn" class="transition-link"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+    </ul>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- Main Container -->
+<div class="container">
+    <nav class="breadcrumb">
+        <a href="homepage.html">Home</a> &gt; <span>Appointment</span>
+    </nav>
+
+    <!-- Search & Filter -->
+    <div class="search-section">
+        <input type="text" id="search-input" placeholder="Search appointments">
+        <select id="categoryFilter">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Completed">Completed</option>
+        </select>
+        <button type="button" class="add-btn" id="openModal">+</button>
+    </div>
+
+    <!-- Appointments Table -->
+    <table id="appointmentTable">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Issue</th>
+                <th>Condition</th>
+                <th>Doctor / Department</th>
+                <th>Type</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- JS will populate rows here -->
+        </tbody>
+    </table>
+</div>
+
+<div class="modal-bg" id="appointmentModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>Add Appointment</h2>
+            <span class="close-btn" id="closeModal">&times;</span>
+        </div>
+        <div class="modal-content">
+    
+
+            <div class="two-col">
+                <div>
+                    <label>Name</label>
+                    <input type="text" id="appointmentName" readonly>
+                </div>
+                <div>
+                    <label>Mobile Number</label>
+                    <input type="text" id="appointmentMobile" readonly>
+                </div>
+            </div>
+
+            <label>Issue</label>
+            <input type="text" id="appointmentIssue" readonly>
+
+            <label>Select Doctor / Department</label>
+            <select id="selectDoctor">
+                <option value="">-- Choose Doctor / Department --</option>
+            </select>
+
+            <div class="two-col">
+                <div>
+                   <label>Appointment Type</label>
+                    <select id="appointmentType">
+                    <!-- Cardiology (Dr. Santos) -->
+                    <option value="Cardiology Consultation">Cardiology Consultation</option>
+                    <option value="Heart Check-up">Heart Check-up</option>
+                    <option value="ECG">ECG</option>
+                    <option value="Blood Pressure Evaluation">Blood Pressure Evaluation</option>
+
+                    <!-- Pediatrics (Dr. Reyes) -->
+                    <option value="Pediatric Consultation">Pediatric Consultation</option>
+                    <option value="Child Wellness Check-up">Child Wellness Check-up</option>
+                    <option value="Pediatric Vaccination">Pediatric Vaccination</option>
+
+                    <!-- Neurology (Dr. Cruz) -->
+                    <option value="Neurology Consultation">Neurology Consultation</option>
+                    <option value="Brain & Nerve Assessment">Brain & Nerve Assessment</option>
+                    <option value="Headache Evaluation">Headache Evaluation</option>
+
+                    <!-- General Medicine (Dr. Garcia) -->
+                    <option value="General Consultation">General Consultation</option>
+                    <option value="Routine Check-up">Routine Check-up</option>
+                    <option value="Medical Clearance">Medical Clearance</option>
+
+                    <!-- Surgery (Dr. Lopez) -->
+                    <option value="Surgery Consultation">Surgery Consultation</option>
+                    <option value="Surgery Scheduling">Surgery Scheduling</option>
+                    <option value="Pre-Surgery Assessment">Pre-Surgery Assessment</option>
+                    <option value="Pre-Operative Evaluation">Pre-Operative Evaluation</option>
+                    <option value="Post-Surgery Follow-up">Post-Surgery Follow-up</option>
+                    <option value="Surgical Clearance">Surgical Clearance</option>
+
+                    <!-- OB-GYN (Dr. Fernandez) -->
+                    <option value="OB-GYN Consultation">OB-GYN Consultation</option>
+                    <option value="Prenatal Check-up">Prenatal Check-up</option>
+                    <option value="Postnatal Check-up">Postnatal Check-up</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Status</label>
+                    <select id="appointmentStatus">
+                        <option value="Pending">Pending</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div>
+                    <label>Date</label>
+                    <input type="date" id="appointmentDate" required>
+                </div>
+                <div>
+                    <label>Time</label>
+                    <input type="time" id="appointmentTime" required>
+                </div>
+            </div>
+
+            <label>Amount</label>
+            <input type="number" id="appointmentAmount" required>
+
+            <div class="two-col">
+                <button id="saveAppointment" class="save-btn">Save Appointment</button>
+                <button id="backModal" class="back-btn">Back</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================== Manage Appointment Modal ===================== -->
+<div class="modal-bg" id="manageAppointmentModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h2>Manage Appointment</h2>
+            <span class="close-btn" id="closeManageModal">&times;</span>
+        </div>
+        <div class="modal-content">
+            <p><strong>Patient Name:</strong> <span id="managePatientName"></span></p>
+            <p><strong>Patient Number:</strong> <span id="managePatientNumber"></span></p>
+
+            <div class="two-col">
+                <div>
+                    <label>Appointment Type</label>
+                    <select id="manageType"></select>
+                </div>
+                <div>
+                    <label>Status</label>
+                    <select id="manageStatus">
+                        <option value="Pending">Pending</option>
+                        <option value="Processing">Processing</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <label>Select Doctor / Department</label>
+            <select id="manageDoctor">
+                <option value="">-- Choose Doctor / Department --</option>
+            </select>
+
+            <div class="two-col">
+                <div>
+                    <label>Date</label>
+                    <input type="date" id="manageDate">
+                </div>
+                <div>
+                    <label>Time</label>
+                    <input type="time" id="manageTime">
+                </div>
+            </div>
+
+            <div class="two-col">
+                <div>
+                    <label>Issue</label>
+                    <input type="text" id="manageRemark">
+                </div>
+                <div>
+                    <label>Amount</label>
+                    <input type="number" id="manageAmount">
+                </div>
+            </div>
+
+            <div class="two-col">
+                <button id="manageSubmit" class="submit-btn">Submit</button>
+                <button id="manageBack" class="back-btn">Back</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="appointmentpage.js" defer></script>
+</body>
+</html>
